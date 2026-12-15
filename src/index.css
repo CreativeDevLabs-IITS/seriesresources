@@ -1381,6 +1381,49 @@ svg {
   padding: 0.4rem 0.8rem;
 }
 
+/* Web 1.0 and 2.0 have noticeably less copy than Web 3.0, so their panels
+   had a lot of unused vertical space once everything was shrunk to fit.
+   This modifier gives them more generous sizing/spacing while Web 3.0
+   (the tightest-fitting panel) keeps the compact baseline above. */
+.chapter__copy--roomy {
+  gap: 0.9rem;
+}
+
+.chapter__copy--roomy .chapter__title {
+  font-size: clamp(2.3rem, 3.9vw, 3.8rem);
+}
+
+.chapter__copy--roomy .subtitle {
+  font-size: clamp(1.2rem, 1.5vw, 1.6rem);
+  line-height: 1.45;
+}
+
+.chapter__copy--roomy .chapter__list {
+  gap: 0.55rem;
+}
+
+.chapter__copy--roomy .chapter__list li {
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.chapter__copy--roomy .chapter__tags .chip {
+  font-size: 0.92rem;
+  padding: 0.5rem 0.95rem;
+}
+
+.chapter__copy--roomy .chapter__examples-label {
+  font-size: 0.88rem;
+}
+
+.chapter__copy--roomy .body-text {
+  font-size: clamp(1.1rem, 1.2vw, 1.3rem);
+}
+
+.chapter__copy--roomy .chapter__mini-grid .mini-stat {
+  font-size: 1.08rem;
+}
+
 .chip,
 .pill {
   font-family: var(--font-mono);

@@ -58,7 +58,7 @@ export default function Web1Panel() {
     <div ref={rootRef} className="chapter chapter--web1">
       <div className="chapter__scrim chapter__scrim--mono" />
       <div className="section-inner chapter__grid">
-        <div className="chapter__copy">
+        <div className="chapter__copy chapter__copy--roomy">
           <span className="eyebrow">Chapter Three — 1990s</span>
           <RevealText as="h2" by="lines" className="headline chapter__title">
             THE READ-ONLY WEB.

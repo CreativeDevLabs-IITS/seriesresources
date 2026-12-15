@@ -98,7 +98,7 @@ export default function Web2Panel() {
           ))}
         </div>
 
-        <div className="chapter__copy">
+        <div className="chapter__copy chapter__copy--roomy">
           <span className="eyebrow">Chapter Four — Early 2000s Onward</span>
           <RevealText as="h2" by="lines" className="headline chapter__title">
             THE READ-AND-WRITE WEB.
