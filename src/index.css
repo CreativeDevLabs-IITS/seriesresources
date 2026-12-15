@@ -1015,6 +1015,23 @@ svg {
   line-height: 1.6;
 }
 
+/* The shared .headline/.subtitle/.body-text defaults are tuned for the
+   Hero's single, centered splash title — reused as-is here they made the
+   title alone taller than the viewport and left the body copy oversized
+   next to the (much shorter) sticky diagram. Scoped down to this section
+   only, so Hero/WebToday keep their own sizing. */
+#introduction .headline {
+  font-size: clamp(2.6rem, 4.6vw, 5.2rem);
+}
+
+#introduction .subtitle {
+  font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+}
+
+#introduction .body-text {
+  font-size: clamp(1rem, 1.05vw, 1.15rem);
+}
+
 .intro__visual {
   position: sticky;
   top: 10vh;
@@ -1268,6 +1285,21 @@ svg {
   font-family: var(--font-display);
   font-size: clamp(1.95rem, 3.2vw, 2.6rem);
   margin-bottom: 0.75rem;
+}
+
+/* Same reasoning as #introduction: the shared .headline/.subtitle sizing
+   left the title alone taller than the viewport, pushing the pinned
+   stage track (the actual interactive content) far down the scroll. */
+#how-it-works .headline {
+  font-size: clamp(2.6rem, 4.6vw, 5.2rem);
+}
+
+#how-it-works .subtitle {
+  font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+}
+
+#how-it-works .body-text {
+  font-size: clamp(1rem, 1.05vw, 1.15rem);
 }
 
 /* ---------- Section bleed (pinned horizontal chapters) ---------- */
