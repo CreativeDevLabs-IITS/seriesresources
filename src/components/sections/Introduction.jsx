@@ -36,8 +36,18 @@ function pos(id) {
   return DIAGRAM_NODES.find((n) => n.id === id);
 }
 
+function neighborsOf(id) {
+  const set = new Set([id]);
+  DIAGRAM_LINKS.forEach(([a, b]) => {
+    if (a === id) set.add(b);
+    if (b === id) set.add(a);
+  });
+  return set;
+}
+
 export default function Introduction() {
   const rootRef = useRef(null);
+  const svgRef = useRef(null);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -118,6 +128,32 @@ export default function Introduction() {
     return () => ctx.revert();
   }, []);
 
+  const handleNodeEnter = (id) => {
+    if (prefersReducedMotion()) return;
+    const svg = svgRef.current;
+    if (!svg) return;
+    const connected = neighborsOf(id);
+    svg.querySelectorAll(".diagram-link").forEach((line) => {
+      const match = line.dataset.a === id || line.dataset.b === id;
+      gsap.to(line, { opacity: match ? 1 : 0.08, strokeWidth: match ? 0.8 : 0.3, duration: 0.3, overwrite: "auto" });
+    });
+    svg.querySelectorAll(".diagram-node").forEach((node) => {
+      gsap.to(node, { opacity: connected.has(node.dataset.id) ? 1 : 0.3, duration: 0.3, overwrite: "auto" });
+    });
+  };
+
+  const handleNodeLeave = () => {
+    if (prefersReducedMotion()) return;
+    const svg = svgRef.current;
+    if (!svg) return;
+    svg.querySelectorAll(".diagram-link").forEach((line) => {
+      gsap.to(line, { opacity: 1, strokeWidth: 0.3, duration: 0.3, overwrite: "auto" });
+    });
+    svg.querySelectorAll(".diagram-node").forEach((node) => {
+      gsap.to(node, { opacity: 1, duration: 0.3, overwrite: "auto" });
+    });
+  };
+
   return (
     <Section id="introduction" label="Introduction" number="01" className="intro" fullHeight={false}>
       <div ref={rootRef} className="section-inner intro__grid">
@@ -160,7 +196,7 @@ export default function Introduction() {
         </div>
 
         <div className="intro__visual intro-fade">
-          <svg className="web-diagram" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+          <svg ref={svgRef} className="web-diagram" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
             {DIAGRAM_LINKS.map(([a, b], i) => {
               const pa = pos(a);
               const pb = pos(b);
@@ -170,6 +206,8 @@ export default function Introduction() {
                   key={id}
                   id={id}
                   className="diagram-link"
+                  data-a={a}
+                  data-b={b}
                   x1={pa.x}
                   y1={pa.y}
                   x2={pb.x}
@@ -188,7 +226,17 @@ export default function Introduction() {
               />
             ))}
             {DIAGRAM_NODES.map((n) => (
-              <g key={n.id} className={`diagram-node diagram-node--${n.kind}`} transform={`translate(${n.x} ${n.y})`}>
+              <g
+                key={n.id}
+                className={`diagram-node diagram-node--${n.kind}`}
+                data-id={n.id}
+                transform={`translate(${n.x} ${n.y})`}
+                tabIndex={0}
+                onMouseEnter={() => handleNodeEnter(n.id)}
+                onMouseLeave={handleNodeLeave}
+                onFocus={() => handleNodeEnter(n.id)}
+                onBlur={handleNodeLeave}
+              >
                 <circle r={n.kind === "hub" ? 4.5 : n.kind === "site" ? 3 : 2.2} />
               </g>
             ))}

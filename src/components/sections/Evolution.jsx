@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { BookOpen, MessagesSquare, Sparkles } from "lucide-react";
 import Section from "../ui/Section";
 import HorizontalScroll, { useHorizontalScroll } from "../ui/HorizontalScroll";
@@ -113,6 +113,8 @@ function GenerationPanel({ gen }) {
 }
 
 export default function Evolution() {
+  const [api, setApi] = useState(null);
+
   return (
     <Section id="evolution" label="The Evolution" bleed>
       <div className="chapters__intro section-inner">
@@ -120,9 +122,21 @@ export default function Evolution() {
         <RevealText as="h2" by="words" className="headline chapters__intro-title">
           Three Generations. One Evolving Web.
         </RevealText>
+        <div className="chapter-tabs">
+          {GENERATIONS.map((gen, i) => (
+            <button
+              type="button"
+              className="chapter-tab"
+              key={gen.id}
+              onClick={() => api?.seekTo(i)}
+            >
+              {gen.tag}
+            </button>
+          ))}
+        </div>
         <HorizontalHint label="Scroll to compare each generation" />
       </div>
-      <HorizontalScroll label="evolution" className="evolution__scroll">
+      <HorizontalScroll label="evolution" className="evolution__scroll" onReady={setApi}>
         {GENERATIONS.map((gen) => (
           <GenerationPanel gen={gen} key={gen.id} />
         ))}

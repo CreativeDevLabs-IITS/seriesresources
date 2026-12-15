@@ -49,11 +49,21 @@ const STAGES = [
   },
 ];
 
+function scrollToTarget(target) {
+  const lenis = window.__lenis;
+  if (lenis) {
+    lenis.scrollTo(target, { duration: 1, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  } else if (typeof target === "number") {
+    window.scrollTo({ top: target, behavior: "smooth" });
+  }
+}
+
 export default function HowItWorks() {
   const rootRef = useRef(null);
   const pinRef = useRef(null);
   const packetRef = useRef(null);
   const fillRef = useRef(null);
+  const stRef = useRef(null);
   const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
@@ -81,6 +91,7 @@ export default function HowItWorks() {
           },
         },
       });
+      stRef.current = tl.scrollTrigger;
 
       STAGES.forEach((stage, i) => {
         const pct = (i / lastIndex) * 100;
@@ -114,13 +125,20 @@ export default function HowItWorks() {
     return () => ctx.revert();
   }, []);
 
+  const seekStage = (i) => {
+    const st = stRef.current;
+    if (!st) return;
+    const target = st.start + (i / (STAGES.length - 1)) * (st.end - st.start);
+    scrollToTarget(target);
+  };
+
   return (
     <Section id="how-it-works" label="How the Web Works" number="02" className="flow" fullHeight={false}>
       <div ref={rootRef} className="section-inner">
         <SectionHeading
           eyebrow="Chapter Two — Mechanics"
           title={<>What Happens When You <span className="gradient">Hit Enter?</span></>}
-          subtitle="Every page load is a tiny, instantaneous journey across the planet and back. Scroll to follow a single request from your screen to a server and home again."
+          subtitle="Every page load is a tiny, instantaneous journey across the planet and back. Scroll to follow a single request from your screen to a server and home again — or click a stage to jump straight to it."
         />
 
         <div ref={pinRef} className="flow__pin">
@@ -136,16 +154,19 @@ export default function HowItWorks() {
               {STAGES.map((stage, i) => {
                 const Icon = stage.icon;
                 return (
-                  <div
+                  <button
+                    type="button"
                     className={`stage-node ${active === i ? "is-active" : ""}`}
                     key={stage.id}
                     style={{ left: `${(i / (STAGES.length - 1)) * 100}%` }}
+                    onClick={() => seekStage(i)}
+                    aria-label={`Jump to: ${stage.title}`}
                   >
                     <span className="stage-node__icon">
                       <Icon size={20} />
                     </span>
                     <span className="stage-node__label">{stage.label}</span>
-                  </div>
+                  </button>
                 );
               })}
 
