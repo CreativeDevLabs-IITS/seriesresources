@@ -115,9 +115,13 @@ export default function HorizontalScroll({
         // Once the user stops scrolling (Lenis stops emitting "scroll"
         // events) inside the pinned range, ease the rest of the way to
         // whichever panel is nearest so a slide always ends up centered.
+        // No "is a snap in flight" guard here on purpose: Lenis silently
+        // drops onComplete when a scrollTo() tween gets interrupted by
+        // real scroll input, which previously left such a flag stuck
+        // true forever and permanently disabled snapping. The progress
+        // diff-threshold below is what makes this idempotent instead.
         const steps = panelCount - 1;
         let snapTimer = null;
-        let snapRunning = false;
 
         const snapToNearest = () => {
           const st = scrollTween.scrollTrigger;
@@ -126,26 +130,21 @@ export default function HorizontalScroll({
           if (Math.abs(st.progress - targetProgress) < 0.002) return;
           const targetY = st.start + targetProgress * (st.end - st.start);
           const lenis = window.__lenis;
-          snapRunning = true;
           if (lenis) {
             lenis.scrollTo(targetY, {
-              duration: 0.7,
-              easing: (t) => 1 - Math.pow(1 - t, 3),
-              onComplete: () => {
-                snapRunning = false;
-              },
+              duration: 0.42,
+              easing: (t) => 1 - Math.pow(1 - t, 5),
             });
           } else {
             window.scrollTo({ top: targetY, behavior: "smooth" });
-            snapRunning = false;
           }
         };
 
         const handleLenisScroll = () => {
           const st = scrollTween.scrollTrigger;
-          if (!st || !st.isActive || snapRunning) return;
+          if (!st || !st.isActive) return;
           clearTimeout(snapTimer);
-          snapTimer = setTimeout(snapToNearest, 120);
+          snapTimer = setTimeout(snapToNearest, 70);
         };
 
         // Deferred one frame past mount so window.__lenis (set up by a
