@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import Section from "../ui/Section";
 import NetworkBackground from "../ui/NetworkBackground";
+import FloatingParticles from "../ui/FloatingParticles";
 import RevealText from "../ui/RevealText";
 import ScrollCue from "../ui/ScrollCue";
 import { gsap, prefersReducedMotion } from "../../lib/gsap";
@@ -60,6 +61,7 @@ export default function Hero() {
     <Section id="hero" label="The Web" number="00" className="hero" fullHeight>
       <div ref={rootRef} className="hero__stage">
         <NetworkBackground density={0.00012} />
+        <FloatingParticles count={16} />
         <div className="hero-glow atmosphere" />
 
         <div className="section-inner hero__content">

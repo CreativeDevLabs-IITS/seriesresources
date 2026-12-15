@@ -159,7 +159,7 @@ svg {
 }
 
 .subtitle {
-  font-size: clamp(1.4rem, 2.2vw, 2.05rem);
+  font-size: clamp(1.6rem, 2.5vw, 2.35rem);
   color: var(--text-muted);
   font-weight: 400;
   max-width: 46ch;
@@ -167,7 +167,7 @@ svg {
 }
 
 .body-text {
-  font-size: clamp(1.28rem, 1.55vw, 1.55rem);
+  font-size: clamp(1.5rem, 1.8vw, 1.85rem);
   color: var(--text-muted);
   line-height: 1.65;
   max-width: 62ch;
@@ -314,6 +314,44 @@ svg {
   box-shadow: 0 10px 28px -14px rgba(0, 217, 255, 0.55);
 }
 
+/* ---------- Marquee ---------- */
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  margin-top: 0.6rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee__item {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 0 1.4rem;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee__item::after {
+  content: "·";
+  position: absolute;
+  right: -0.1rem;
+  color: var(--cyan);
+}
+
+@keyframes marqueeScroll {
+  to { transform: translateX(-50%); }
+}
+
 /* ---------- Scrollbar ---------- */
 
 ::-webkit-scrollbar {
@@ -384,6 +422,38 @@ svg {
   height: 100%;
   z-index: 0;
   opacity: 0.85;
+}
+
+/* ---------- Floating particles ---------- */
+
+.particle-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: -5%;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px 1px var(--cyan);
+  opacity: 0;
+  animation: particleFloat linear infinite;
+}
+
+.particle:nth-child(3n) {
+  background: var(--violet);
+  box-shadow: 0 0 6px 1px var(--violet);
+}
+
+@keyframes particleFloat {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.4; }
+  100% { transform: translate(var(--drift), -120vh); opacity: 0; }
 }
 
 /* ---------- Glow card ---------- */
@@ -701,12 +771,36 @@ svg {
 .scroll-top::before {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: -6px;
   border-radius: 50%;
-  border: 1px dashed rgba(0, 217, 255, 0.3);
-  opacity: 0.6;
+  border: 1px dashed rgba(0, 217, 255, 0.25);
+  opacity: 0.5;
   animation: spin-cw 12s linear infinite;
   pointer-events: none;
+}
+
+.scroll-top__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.scroll-top__ring-track {
+  fill: none;
+  stroke: var(--glass-border);
+  stroke-width: 1.5;
+}
+
+.scroll-top__ring-fill {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px var(--cyan));
+  transition: stroke-dashoffset 0.15s linear;
 }
 
 .scroll-top.is-visible {
@@ -1322,6 +1416,20 @@ svg {
 .mini-stat svg {
   color: var(--cyan);
   flex-shrink: 0;
+  animation: iconPulse 2.6s ease-in-out infinite;
+}
+
+.mini-stat:nth-child(2) svg {
+  animation-delay: 0.4s;
+}
+
+.mini-stat:nth-child(3) svg {
+  animation-delay: 0.8s;
+}
+
+@keyframes iconPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
 }
 
 /* ---------- Web 1.0 retro browser ---------- */
@@ -1506,7 +1614,7 @@ svg {
 }
 
 .web2-card p {
-  font-size: 1.16rem;
+  font-size: 1.3rem;
   color: var(--text-muted);
   line-height: 1.5;
   margin-bottom: 0.75rem;
@@ -1812,7 +1920,7 @@ svg {
 .conclusion__body {
   max-width: 64ch;
   text-align: center;
-  font-size: clamp(1.4rem, 1.9vw, 1.75rem);
+  font-size: clamp(1.6rem, 2.1vw, 2rem);
 }
 
 /* ---------- References & Q&A ---------- */

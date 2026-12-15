@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import Section from "../ui/Section";
 import RevealText from "../ui/RevealText";
 import NetworkBackground from "../ui/NetworkBackground";
+import FloatingParticles from "../ui/FloatingParticles";
 import { gsap, prefersReducedMotion } from "../../lib/gsap";
 
 export default function Conclusion() {
@@ -41,6 +42,7 @@ export default function Conclusion() {
     <Section id="conclusion" label="Conclusion" number="05" className="conclusion">
       <div ref={rootRef} className="conclusion__scope">
         <NetworkBackground density={0.0001} maxLinkDistance={200} />
+        <FloatingParticles count={12} />
         <div className="conclusion-glow atmosphere" />
         <div className="section-inner conclusion__content">
           <span className="eyebrow">In Closing</span>

@@ -98,8 +98,21 @@ export default function Nav() {
         type="button"
         className={`scroll-top ${showTop ? "is-visible" : ""}`}
         onClick={() => scrollToTarget(0)}
-        aria-label="Scroll to top"
+        aria-label={`Scroll to top (${Math.round(progress * 100)}% read)`}
       >
+        <svg className="scroll-top__ring" viewBox="0 0 44 44" aria-hidden="true">
+          <circle className="scroll-top__ring-track" cx="22" cy="22" r="19" />
+          <circle
+            className="scroll-top__ring-fill"
+            cx="22"
+            cy="22"
+            r="19"
+            style={{
+              strokeDasharray: 2 * Math.PI * 19,
+              strokeDashoffset: 2 * Math.PI * 19 * (1 - progress),
+            }}
+          />
+        </svg>
         <ArrowUp size={18} />
       </button>
     </>
