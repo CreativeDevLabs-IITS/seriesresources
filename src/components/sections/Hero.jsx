@@ -35,6 +35,22 @@ export default function Hero() {
         yoyo: true,
         ease: "sine.inOut",
       });
+
+      // Cinematic "camera push" exit: as the hero scrolls away, the content
+      // zooms in and dissolves rather than cutting flatly to the next section.
+      gsap.to(".hero__content, .hero__cue", {
+        scale: 1.16,
+        opacity: 0,
+        filter: "blur(8px)",
+        ease: "none",
+        scrollTrigger: { trigger: rootRef.current, start: "top top", end: "bottom top", scrub: true },
+      });
+      gsap.to(".network-bg", {
+        yPercent: 18,
+        scale: 1.1,
+        ease: "none",
+        scrollTrigger: { trigger: rootRef.current, start: "top top", end: "bottom top", scrub: true },
+      });
     }, rootRef);
 
     return () => ctx.revert();

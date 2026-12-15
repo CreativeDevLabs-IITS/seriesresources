@@ -7,11 +7,27 @@ export function useHorizontalScroll() {
   return useContext(HorizontalScrollContext);
 }
 
+function scrollToTarget(target) {
+  const lenis = window.__lenis;
+  if (lenis) {
+    lenis.scrollTo(target, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  } else if (typeof target === "number") {
+    window.scrollTo({ top: target, behavior: "smooth" });
+  } else {
+    target.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
 /**
  * Pins a track and translates its panels horizontally as the user scrolls
  * vertically, mirroring the classic GSAP ScrollTrigger "horizontal chapters"
  * pattern. Falls back to a plain vertical stack below the `mobileBreakpoint`,
  * since forcing horizontal pin-scroll on small screens hurts usability.
+ *
+ * While pinned, panels also get a cinematic depth crossfade (scale / opacity
+ * / blur, driven by distance from the active panel) layered on top of the
+ * slide, and `onReady` exposes a `seekTo(index)` jump so other UI (chapter
+ * tabs, nav) can snap straight to a given panel.
  */
 export default function HorizontalScroll({
   children,
@@ -19,6 +35,7 @@ export default function HorizontalScroll({
   panelClassName = "",
   mobileBreakpoint = 900,
   onProgress,
+  onReady,
   label,
 }) {
   const containerRef = useRef(null);
@@ -37,13 +54,33 @@ export default function HorizontalScroll({
       },
       (context) => {
         const { isDesktop, reduceMotion } = context.conditions;
+        const panels = gsap.utils.toArray(trackRef.current.children);
 
         if (!isDesktop || reduceMotion) {
           setCtxValue({ containerAnimation: null, isHorizontal: false });
+          onReady?.({
+            seekTo: (i) => {
+              const panel = panels[i];
+              if (panel) scrollToTarget(panel);
+            },
+            panelCount,
+          });
           return undefined;
         }
 
-        const panels = gsap.utils.toArray(trackRef.current.children);
+        const updateDepth = (self) => {
+          onProgress?.(self.progress);
+          const raw = self.progress * (panelCount - 1);
+          panels.forEach((panel, i) => {
+            const dist = Math.min(Math.abs(raw - i), 1);
+            gsap.set(panel, {
+              scale: 1 - dist * 0.1,
+              opacity: 1 - dist * 0.55,
+              filter: dist > 0.02 ? `blur(${(dist * 4).toFixed(2)}px)` : "none",
+            });
+          });
+        };
+
         const scrollTween = gsap.to(panels, {
           xPercent: -100 * (panelCount - 1),
           ease: "none",
@@ -55,15 +92,27 @@ export default function HorizontalScroll({
             snap: panelCount > 1 ? 1 / (panelCount - 1) : false,
             end: () => `+=${containerRef.current.offsetWidth * (panelCount - 1)}`,
             invalidateOnRefresh: true,
-            onUpdate: (self) => onProgress?.(self.progress),
+            onUpdate: updateDepth,
           },
         });
 
+        if (scrollTween.scrollTrigger) updateDepth(scrollTween.scrollTrigger);
+
         setCtxValue({ containerAnimation: scrollTween, isHorizontal: true });
+        onReady?.({
+          seekTo: (i) => {
+            const st = scrollTween.scrollTrigger;
+            if (!st) return;
+            const target = st.start + (i / (panelCount - 1)) * (st.end - st.start);
+            scrollToTarget(target);
+          },
+          panelCount,
+        });
 
         return () => {
           scrollTween.scrollTrigger?.kill();
           scrollTween.kill();
+          gsap.set(panels, { clearProps: "transform,opacity,filter" });
         };
       }
     );

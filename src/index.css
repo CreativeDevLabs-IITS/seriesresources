@@ -125,7 +125,7 @@ svg {
   align-items: center;
   gap: 0.6em;
   font-family: var(--font-mono);
-  font-size: clamp(0.7rem, 1vw, 0.85rem);
+  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -145,7 +145,7 @@ svg {
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.02em;
-  font-size: clamp(2.6rem, 8vw, 7rem);
+  font-size: clamp(3.1rem, 8.6vw, 8.4rem);
   color: var(--text);
 }
 
@@ -159,7 +159,7 @@ svg {
 }
 
 .subtitle {
-  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.2rem, 1.9vw, 1.75rem);
   color: var(--text-muted);
   font-weight: 400;
   max-width: 46ch;
@@ -167,9 +167,9 @@ svg {
 }
 
 .body-text {
-  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
   color: var(--text-muted);
-  line-height: 1.7;
+  line-height: 1.65;
   max-width: 62ch;
 }
 
@@ -241,7 +241,7 @@ svg {
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.85rem 1.6rem;
@@ -258,6 +258,51 @@ svg {
   background: rgba(0, 217, 255, 0.08);
   text-decoration: none;
   transform: translateY(-2px);
+}
+
+/* ---------- Interactive chip/pill/tab feedback ---------- */
+
+.chip,
+.pill,
+.chapter-tab {
+  transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.chip:hover,
+.pill:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+  background: rgba(0, 217, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.chapter-tabs {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.4rem 0 0.2rem;
+}
+
+.chapter-tab {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+}
+
+.chapter-tab:hover,
+.chapter-tab:focus-visible {
+  color: var(--text);
+  border-color: var(--cyan);
+  background: rgba(0, 217, 255, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px -14px rgba(0, 217, 255, 0.55);
 }
 
 /* ---------- Scrollbar ---------- */
@@ -356,8 +401,12 @@ svg {
   pointer-events: none;
 }
 
+.glow-card {
+  transform-perspective: 900px;
+  will-change: transform;
+}
+
 .glow-card:hover {
-  transform: translateY(-4px);
   border-color: var(--border-strong);
 }
 
@@ -435,6 +484,8 @@ svg {
   flex: 0 0 100%;
   width: 100%;
   height: 100vh;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
 }
 
 .h-scroll__track.is-stacked {
@@ -456,7 +507,7 @@ svg {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -520,9 +571,14 @@ svg {
   padding: 0.7rem 1.1rem;
   border-radius: 999px;
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  transition: border-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.floating-nav__toggle:hover {
+  transform: translateY(-2px);
 }
 
 .floating-nav__toggle:hover {
@@ -562,7 +618,7 @@ svg {
   border-radius: 10px;
   cursor: pointer;
   text-align: left;
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   letter-spacing: 0.04em;
   transition: background 0.2s, color 0.2s;
 }
@@ -650,7 +706,7 @@ svg {
 .hero__subtitle {
   max-width: 50ch;
   text-align: center;
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-size: clamp(1.3rem, 2.3vw, 1.9rem);
 }
 
 .hero__meta {
@@ -658,7 +714,7 @@ svg {
   align-items: center;
   gap: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.95rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -725,7 +781,7 @@ svg {
 
 .intro__chip h4 {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.18rem;
   color: var(--text);
   margin-bottom: 0.4rem;
 }
@@ -774,13 +830,13 @@ svg {
 .milestone-item__year {
   font-family: var(--font-mono);
   color: var(--cyan);
-  font-size: 0.85rem;
-  flex: 0 0 3.2rem;
+  font-size: 1.02rem;
+  flex: 0 0 3.6rem;
 }
 
 .milestone-item__text {
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 1.08rem;
   line-height: 1.6;
 }
 
@@ -811,8 +867,13 @@ svg {
   filter: drop-shadow(0 0 3px var(--cyan));
 }
 
+.diagram-node {
+  cursor: pointer;
+}
+
 .diagram-node circle {
   fill: var(--primary);
+  transition: fill 0.3s;
 }
 
 .diagram-node--site circle {
@@ -831,7 +892,7 @@ svg {
   gap: 0.5rem;
   flex-wrap: wrap;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -925,6 +986,14 @@ svg {
   z-index: 2;
 }
 
+.stage-node {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
 .stage-node__icon {
   display: flex;
   align-items: center;
@@ -935,17 +1004,24 @@ svg {
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   color: var(--text-dim);
-  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease-out);
 }
 
 .stage-node__label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-dim);
   white-space: nowrap;
   transition: color 0.3s;
+}
+
+.stage-node:hover .stage-node__icon,
+.stage-node:focus-visible .stage-node__icon {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: scale(1.08);
 }
 
 .stage-node.is-active .stage-node__icon {
@@ -980,7 +1056,7 @@ svg {
 .flow__panel-index {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.88rem;
   color: var(--cyan);
   letter-spacing: 0.1em;
   margin-bottom: 0.75rem;
@@ -988,7 +1064,7 @@ svg {
 
 .flow__panel h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-size: clamp(1.7rem, 2.9vw, 2.3rem);
   margin-bottom: 0.75rem;
 }
 
@@ -1049,7 +1125,7 @@ svg {
 }
 
 .chapter__title {
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-size: clamp(2.6rem, 5.6vw, 5.1rem);
 }
 
 .chapter__list {
@@ -1065,7 +1141,7 @@ svg {
   position: relative;
   padding-left: 1.2rem;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 1.08rem;
   line-height: 1.6;
 }
 
@@ -1089,12 +1165,12 @@ svg {
 .chip,
 .pill {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-muted);
   border: 1px solid var(--border-strong);
-  padding: 0.4rem 0.8rem;
+  padding: 0.5rem 0.95rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.02);
 }
@@ -1108,7 +1184,7 @@ svg {
 .chapter__examples-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -1131,7 +1207,7 @@ svg {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.88rem;
+  font-size: 1.04rem;
   color: var(--text-muted);
 }
 
@@ -1170,7 +1246,7 @@ svg {
 
 .retro-browser__title {
   margin-left: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: #d8e0c8;
   letter-spacing: 0.02em;
 }
@@ -1181,7 +1257,7 @@ svg {
   gap: 0.4rem;
   background: #2a2e1f;
   color: #9fb37f;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   padding: 0.4rem 0.75rem;
   border-bottom: 1px solid #3d4030;
 }
@@ -1199,7 +1275,7 @@ svg {
   background: #3355aa;
   color: #ffffff;
   padding: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   text-align: center;
   letter-spacing: 0.04em;
 }
@@ -1211,7 +1287,7 @@ svg {
   background: #000;
   color: #33ff55;
   padding: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   white-space: nowrap;
   overflow: hidden;
 }
@@ -1229,7 +1305,7 @@ svg {
 }
 
 .retro-text {
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   line-height: 1.6;
   color: #2a2a1e;
 }
@@ -1322,7 +1398,7 @@ svg {
 }
 
 .web2-card p {
-  font-size: 0.88rem;
+  font-size: 1.04rem;
   color: var(--text-muted);
   line-height: 1.5;
   margin-bottom: 0.75rem;
@@ -1331,7 +1407,7 @@ svg {
 .web2-card__actions {
   display: flex;
   gap: 1.1rem;
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   color: var(--text-dim);
 }
 
@@ -1359,7 +1435,7 @@ svg {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 1.16rem;
   color: var(--text);
   margin-bottom: 0.5rem;
 }
@@ -1494,7 +1570,7 @@ svg {
 }
 
 .chapters__intro-title {
-  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-size: clamp(2.3rem, 5.4vw, 4.1rem);
 }
 
 /* ---------- Evolution panels ---------- */
@@ -1532,7 +1608,7 @@ svg {
 }
 
 .evo-card__title {
-  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
   color: var(--text);
 }
 
@@ -1552,8 +1628,8 @@ svg {
 
 .evo-row dt {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-dim);
 }
@@ -1561,7 +1637,7 @@ svg {
 .evo-row dd {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   line-height: 1.5;
 }
 
@@ -1594,7 +1670,7 @@ svg {
 
 .today-card h4 {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.22rem;
   color: var(--text);
 }
 
@@ -1628,7 +1704,7 @@ svg {
 .conclusion__body {
   max-width: 64ch;
   text-align: center;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
 }
 
 /* ---------- References & Q&A ---------- */
@@ -1640,7 +1716,7 @@ svg {
 }
 
 .references__title {
-  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-size: clamp(2.3rem, 5.4vw, 3.8rem);
 }
 
 .ref-grid {
@@ -1670,7 +1746,7 @@ svg {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.24rem;
   color: var(--text);
 }
 
@@ -1686,11 +1762,11 @@ svg {
 }
 
 .qa-screen__thanks {
-  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-size: clamp(2.8rem, 7.5vw, 5.6rem);
 }
 
 .qa-screen__questions {
-  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  font-size: clamp(1.9rem, 5.4vw, 3.6rem);
 }
 
 /* ---------- Responsive base ---------- */
