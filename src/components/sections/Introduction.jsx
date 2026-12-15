@@ -182,7 +182,10 @@ export default function Introduction() {
           </div>
 
           <p className="intro-fade body-text intro__credit">
-            <Link2 size={14} /> Invented in <strong>1989</strong> by <strong>Tim Berners-Lee</strong> at CERN, the European particle physics laboratory — originally to help scientists share research across incompatible computer systems.
+            <Link2 size={14} />
+            <span>
+              Invented in <strong>1989</strong> by <strong>Tim Berners-Lee</strong> at CERN, the European particle physics laboratory — originally to help scientists share research across incompatible computer systems.
+            </span>
           </p>
 
           <ol className="intro__timeline">
