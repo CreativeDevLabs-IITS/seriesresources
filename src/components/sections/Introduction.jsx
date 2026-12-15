@@ -225,6 +225,13 @@ export default function Introduction() {
                 r="1.1"
               />
             ))}
+            <circle
+              className="diagram-hub-ring"
+              cx={pos("hub").x}
+              cy={pos("hub").y}
+              r="7"
+              fill="none"
+            />
             {DIAGRAM_NODES.map((n) => (
               <g
                 key={n.id}
