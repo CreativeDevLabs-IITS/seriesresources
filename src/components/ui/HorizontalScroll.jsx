@@ -81,6 +81,10 @@ export default function HorizontalScroll({
           });
         };
 
+        // Snapping is handled manually below (see snapToNearest) rather than
+        // via ScrollTrigger's built-in `snap`, which fights Lenis: both would
+        // try to drive the scroll position on the same frame, and Lenis's own
+        // momentum keeps overriding GSAP's snap tween before it settles.
         const scrollTween = gsap.to(panels, {
           xPercent: -100 * (panelCount - 1),
           ease: "none",
@@ -89,7 +93,6 @@ export default function HorizontalScroll({
             trigger: containerRef.current,
             pin: true,
             scrub: 0.8,
-            snap: panelCount > 1 ? 1 / (panelCount - 1) : false,
             end: () => `+=${containerRef.current.offsetWidth * (panelCount - 1)}`,
             invalidateOnRefresh: true,
             onUpdate: updateDepth,
@@ -109,7 +112,52 @@ export default function HorizontalScroll({
           panelCount,
         });
 
+        // Once the user stops scrolling (Lenis stops emitting "scroll"
+        // events) inside the pinned range, ease the rest of the way to
+        // whichever panel is nearest so a slide always ends up centered.
+        const steps = panelCount - 1;
+        let snapTimer = null;
+        let snapRunning = false;
+
+        const snapToNearest = () => {
+          const st = scrollTween.scrollTrigger;
+          if (!st || !st.isActive || steps <= 0) return;
+          const targetProgress = gsap.utils.clamp(0, 1, Math.round(st.progress * steps) / steps);
+          if (Math.abs(st.progress - targetProgress) < 0.002) return;
+          const targetY = st.start + targetProgress * (st.end - st.start);
+          const lenis = window.__lenis;
+          snapRunning = true;
+          if (lenis) {
+            lenis.scrollTo(targetY, {
+              duration: 0.7,
+              easing: (t) => 1 - Math.pow(1 - t, 3),
+              onComplete: () => {
+                snapRunning = false;
+              },
+            });
+          } else {
+            window.scrollTo({ top: targetY, behavior: "smooth" });
+            snapRunning = false;
+          }
+        };
+
+        const handleLenisScroll = () => {
+          const st = scrollTween.scrollTrigger;
+          if (!st || !st.isActive || snapRunning) return;
+          clearTimeout(snapTimer);
+          snapTimer = setTimeout(snapToNearest, 120);
+        };
+
+        // Deferred one frame past mount so window.__lenis (set up by a
+        // sibling effect) is guaranteed to exist before we attach to it.
+        const attachRaf = requestAnimationFrame(() => {
+          window.__lenis?.on("scroll", handleLenisScroll);
+        });
+
         return () => {
+          cancelAnimationFrame(attachRaf);
+          clearTimeout(snapTimer);
+          window.__lenis?.off("scroll", handleLenisScroll);
           scrollTween.scrollTrigger?.kill();
           scrollTween.kill();
           gsap.set(panels, { clearProps: "transform,opacity,filter" });
