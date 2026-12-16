@@ -1,30 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
-import { ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Section from "../ui/Section";
-import GlowCard from "../ui/GlowCard";
 import RevealText from "../ui/RevealText";
 import { gsap, prefersReducedMotion } from "../../lib/gsap";
-
-const SOURCES = [
-  {
-    org: "CERN",
-    title: "The Birth of the Web",
-    url: "https://home.cern/science/computing/birth-web",
-    note: "The official history of how Tim Berners-Lee invented the World Wide Web at CERN in 1989.",
-  },
-  {
-    org: "W3C",
-    title: "Web Standards & the Semantic Web",
-    url: "https://www.w3.org/standards/semanticweb/",
-    note: "The World Wide Web Consortium's documentation on open web standards and the Semantic Web vision.",
-  },
-  {
-    org: "Ethereum.org",
-    title: "What Is Web3?",
-    url: "https://ethereum.org/en/web3/",
-    note: "An introduction to the blockchain-based Web3 movement, decentralization, and smart contracts.",
-  },
-];
 
 export default function References() {
   const rootRef = useRef(null);
@@ -33,9 +11,9 @@ export default function References() {
     if (prefersReducedMotion()) return undefined;
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".ref-card",
+        ".ref-cta",
         { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".ref-grid", start: "top 85%" } }
+        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".ref-cta", start: "top 85%" } }
       );
       gsap.fromTo(
         ".qa-screen",
@@ -47,21 +25,19 @@ export default function References() {
   }, []);
 
   return (
-    <Section id="references" label="References & Q&A" number="06" className="references">
+    <Section id="references" label="Knowledge Check & Q&A" number="06" className="references">
       <div ref={rootRef} className="section-inner references__content">
-        <span className="eyebrow">Sources</span>
-        <h2 className="headline references__title">Where This Came From.</h2>
+        <span className="eyebrow">Knowledge Check</span>
+        <h2 className="headline references__title">Test What You Remember.</h2>
 
-        <div className="ref-grid">
-          {SOURCES.map((s) => (
-            <GlowCard className="ref-card" key={s.title}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="ref-card__link">
-                <span className="ref-card__org">{s.org}</span>
-                <h4>{s.title} <ExternalLink size={13} /></h4>
-                <p className="body-text">{s.note}</p>
-              </a>
-            </GlowCard>
-          ))}
+        <div className="ref-cta">
+          <p className="body-text">
+            Fifteen questions on the Web&rsquo;s origins and evolution, a real-world scenario, and a short essay
+            &mdash; see how much of the story stuck.
+          </p>
+          <a href="#/quiz" className="btn ref-cta__button">
+            Take The Quiz <ArrowRight size={16} />
+          </a>
         </div>
 
         <div className="qa-screen">
