@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import SectionHeading from "../../ui/SectionHeading";
+import RevealText from "../../ui/RevealText";
 import HorizontalHint from "../../ui/HorizontalHint";
 import { gsap, prefersReducedMotion } from "../../../lib/gsap";
 import { useHorizontalScroll } from "../../ui/HorizontalScroll";
@@ -134,66 +135,71 @@ export default function OriginsIntroPanel() {
           align="center"
           eyebrow="Chapter One — Origins"
           title={<>What Is The <span className="gradient">World Wide Web?</span></>}
-          subtitle="The Web is a system of interlinked documents and resources, accessed through the Internet. It turned a global network of wires into a living library anyone could read, and — eventually — write to."
         />
 
-        <div className="origins-diagram">
-          <svg ref={svgRef} className="web-diagram" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
-            {DIAGRAM_LINKS.map(([a, b], i) => {
-              const pa = pos(a);
-              const pb = pos(b);
-              const id = `link-${i}`;
-              return (
-                <line
-                  key={id}
-                  id={id}
-                  className="diagram-link"
-                  data-a={a}
-                  data-b={b}
-                  x1={pa.x}
-                  y1={pa.y}
-                  x2={pb.x}
-                  y2={pb.y}
+        <div className="origins-intro__row">
+          <RevealText as="p" by="lines" delay={0.15} className="subtitle origins-intro__text">
+            The Web is a system of interlinked documents and resources, accessed through the Internet. It turned a global network of wires into a living library anyone could read, and — eventually — write to.
+          </RevealText>
+
+          <div className="origins-diagram">
+            <svg ref={svgRef} className="web-diagram" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+              {DIAGRAM_LINKS.map(([a, b], i) => {
+                const pa = pos(a);
+                const pb = pos(b);
+                const id = `link-${i}`;
+                return (
+                  <line
+                    key={id}
+                    id={id}
+                    className="diagram-link"
+                    data-a={a}
+                    data-b={b}
+                    x1={pa.x}
+                    y1={pa.y}
+                    x2={pb.x}
+                    y2={pb.y}
+                  />
+                );
+              })}
+              {DIAGRAM_LINKS.slice(0, 5).map(([a], i) => (
+                <circle
+                  key={`pulse-${i}`}
+                  className="diagram-pulse"
+                  data-path={`link-${i}`}
+                  cx={pos(a).x}
+                  cy={pos(a).y}
+                  r="1.1"
                 />
-              );
-            })}
-            {DIAGRAM_LINKS.slice(0, 5).map(([a], i) => (
+              ))}
               <circle
-                key={`pulse-${i}`}
-                className="diagram-pulse"
-                data-path={`link-${i}`}
-                cx={pos(a).x}
-                cy={pos(a).y}
-                r="1.1"
+                className="diagram-hub-ring"
+                cx={pos("hub").x}
+                cy={pos("hub").y}
+                r="7"
+                fill="none"
               />
-            ))}
-            <circle
-              className="diagram-hub-ring"
-              cx={pos("hub").x}
-              cy={pos("hub").y}
-              r="7"
-              fill="none"
-            />
-            {DIAGRAM_NODES.map((n) => (
-              <g
-                key={n.id}
-                className={`diagram-node diagram-node--${n.kind}`}
-                data-id={n.id}
-                transform={`translate(${n.x} ${n.y})`}
-                tabIndex={0}
-                onMouseEnter={() => handleNodeEnter(n.id)}
-                onMouseLeave={handleNodeLeave}
-                onFocus={() => handleNodeEnter(n.id)}
-                onBlur={handleNodeLeave}
-              >
-                <circle r={n.kind === "hub" ? 4.5 : n.kind === "site" ? 3 : 2.2} />
-              </g>
-            ))}
-          </svg>
-          <div className="intro__visual-caption">
-            <span className="glow-dot-legend glow-dot-legend--user" /> People
-            <span className="glow-dot-legend glow-dot-legend--site" /> Websites
-            <span className="glow-dot-legend glow-dot-legend--hub" /> The Web
+              {DIAGRAM_NODES.map((n) => (
+                <g
+                  key={n.id}
+                  className={`diagram-node diagram-node--${n.kind}`}
+                  data-id={n.id}
+                  transform={`translate(${n.x} ${n.y})`}
+                  tabIndex={0}
+                  onMouseEnter={() => handleNodeEnter(n.id)}
+                  onMouseLeave={handleNodeLeave}
+                  onFocus={() => handleNodeEnter(n.id)}
+                  onBlur={handleNodeLeave}
+                >
+                  <circle r={n.kind === "hub" ? 4.5 : n.kind === "site" ? 3 : 2.2} />
+                </g>
+              ))}
+            </svg>
+            <div className="intro__visual-caption">
+              <span className="glow-dot-legend glow-dot-legend--user" /> People
+              <span className="glow-dot-legend glow-dot-legend--site" /> Websites
+              <span className="glow-dot-legend glow-dot-legend--hub" /> The Web
+            </div>
           </div>
         </div>
 

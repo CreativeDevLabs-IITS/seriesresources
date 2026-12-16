@@ -62,9 +62,13 @@ export default function NetworkBackground({
           const dx = n.x - mouse.x;
           const dy = n.y - mouse.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 120) {
-            n.x += (dx / dist) * 0.6;
-            n.y += (dy / dist) * 0.6;
+          const repelRadius = 190;
+          if (dist < repelRadius && dist > 0.01) {
+            // Same-pole-magnet repulsion: stronger and snappier the closer the
+            // pointer gets, so nodes visibly flee rather than gently drift.
+            const force = (1 - dist / repelRadius) ** 2 * 5.5;
+            n.x += (dx / dist) * force;
+            n.y += (dy / dist) * force;
           }
         }
       }
