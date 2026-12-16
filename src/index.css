@@ -2177,6 +2177,10 @@ svg {
     font-size: clamp(2.5rem, 17vw, 4.5rem);
   }
 
+  .eyebrow {
+    max-width: 62%;
+  }
+
   .intro__timeline {
     grid-template-columns: 1fr;
   }
